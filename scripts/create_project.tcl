@@ -11,7 +11,7 @@ if {$top ni {board_top board_top_def}} { error "top must be board_top or board_t
 create_project $top $root/build/vivado_$top -part xc7s50csga324-1 -force
 add_files -norecurse [glob $root/rtl/*.v $root/rtl/*.vh]
 set_property file_type {Verilog Header} [get_files aes_pcpi_defs.vh]
-add_files -fileset constrs_1 $root/constraints/$xdc
+add_files -fileset constrs_1 [list $root/constraints/$xdc]  ;# list: the path may contain spaces
 add_files -fileset sim_1 [glob $root/sim/tb_*.v]
 set_property top $top [current_fileset]
 update_compile_order -fileset sources_1
